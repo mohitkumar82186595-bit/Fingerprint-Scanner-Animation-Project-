@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fingerprint Scanner</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:radial-gradient(circle at center,#0d1b2a,#000);
+    overflow:hidden;
+}
+
+.scanner{
+    position:relative;
+    width:320px;
+    text-align:center;
+}
+
+.title{
+    color:#00f7ff;
+    font-size:28px;
+    margin-bottom:20px;
+    letter-spacing:3px;
+    text-shadow:0 0 20px #00f7ff;
+}
+
+.fingerprint-box{
+    position:relative;
+    width:280px;
+    height:350px;
+    margin:auto;
+    border:2px solid rgba(0,255,255,.3);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:
+    0 0 30px rgba(0,255,255,.3),
+    inset 0 0 30px rgba(0,255,255,.2);
+}
+
+.fingerprint{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:230px;
+    color:#00f7ff;
+    filter:
+    drop-shadow(0 0 10px #00f7ff)
+    drop-shadow(0 0 30px #00f7ff);
+}
+
+.scan-line{
+    position:absolute;
+    left:0;
+    width:100%;
+    height:6px;
+    background:
+    linear-gradient(
+    to bottom,
+    transparent,
+    #00ffcc,
+    transparent
+    );
+    box-shadow:0 0 20px #00ffcc;
+    animation:scan 3s linear infinite;
+}
+
+@keyframes scan{
+    from{
+        top:-10px;
+    }
+    to{
+        top:100%;
+    }
+}
+
+.progress{
+    margin-top:20px;
+    color:#00ffcc;
+    font-size:22px;
+    letter-spacing:2px;
+}
+
+.status{
+    margin-top:15px;
+    color:white;
+    font-size:18px;
+    letter-spacing:2px;
+}
+
+.success{
+    color:#00ff66;
+    text-shadow:0 0 20px #00ff66;
+}
+
+.glow{
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{
+        filter:drop-shadow(0 0 10px #00ffcc);
+    }
+    to{
+        filter:drop-shadow(0 0 35px #00ffcc);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="scanner">
+
+    <div class="title">
+        BIOMETRIC SCAN
+    </div>
+
+    <div class="fingerprint-box">
+        <div class="fingerprint glow">🖐</div>
+        <div class="scan-line"></div>
+    </div>
+
+    <div class="progress">
+        0%
+    </div>
+
+    <div class="status">
+        Place Finger...
+    </div>
+
+</div>
+
+<script>
+
+const progress = document.querySelector(".progress");
+const statusText = document.querySelector(".status");
+const scanLine = document.querySelector(".scan-line");
+const fingerprint = document.querySelector(".fingerprint");
+
+let percent = 0;
+
+const scanner = setInterval(()=>{
+
+    percent++;
+
+    progress.innerHTML = percent + "%";
+
+    if(percent >= 100){
+
+        clearInterval(scanner);
+
+        statusText.innerHTML = "ACCESS GRANTED";
+        statusText.classList.add("success");
+
+        progress.innerHTML = "VERIFIED";
+
+        scanLine.style.display = "none";
+
+        fingerprint.style.color = "#00ff66";
+
+        fingerprint.style.filter =
+        "drop-shadow(0 0 15px #00ff66) drop-shadow(0 0 40px #00ff66)";
+    }
+
+},30);
+
+</script>
+
+</body>
+</html>
